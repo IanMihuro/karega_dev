@@ -10,6 +10,7 @@ export default function Navbar({ theme, toggleTheme }) {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Personal', href: '#personal-projects' },
     { label: 'Experience', href: '#experience' },
     { label: 'Interests', href: '#hobbies' },
     { label: 'Terminal', href: '#terminal' },

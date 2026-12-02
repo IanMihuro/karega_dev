@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
+import PersonalProjectsSection from './components/PersonalProjectsSection';
 import ExperienceSection from './components/ExperienceSection';
 import HobbiesSection from './components/HobbiesSection';
 import TerminalSection from './components/TerminalSection';
@@ -31,6 +32,7 @@ export default function App() {
         <Hero />
         <SkillsSection />
         <ProjectsSection />
+        <PersonalProjectsSection />
         <ExperienceSection />
         <HobbiesSection />
         <TerminalSection />

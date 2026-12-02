@@ -632,6 +632,91 @@ body {
   color: var(--accent-cyan);
 }
 
+/* Personal Projects Section */
+.personal-projects-section {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 60%);
+}
+
+.personal-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 2rem;
+}
+
+.personal-projects-grid--single {
+  grid-template-columns: 1fr;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.personal-project-card {
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+.personal-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.personal-project-subtitle {
+  font-size: 0.96rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+  margin-bottom: 0.85rem;
+}
+
+.personal-highlights-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.35rem;
+}
+
+.personal-highlights-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.personal-highlight-icon {
+  color: var(--accent-emerald);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.personal-project-footer {
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .personal-highlights-list {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Experience Timeline */
 .timeline {
   position: relative;

@@ -341,6 +341,75 @@ export const portfolioData = {
       liveUrl: "https://andela.com",
     },
   ],
+  personalProjects: [
+    {
+      id: "buck-my-ride",
+      title: "BuckMyRide",
+      subtitle: "Mobile-first offline PWA for tracking car modifications, repairs, vendor quotes, and multi-currency spend",
+      category: "pwa",
+      categoryLabel: "Personal Build · Offline PWA",
+      badge: "Active Build",
+      status: "In Progress",
+      proprietary: false,
+      githubUrl: "https://github.com/IanMihuro/BuckMyRide",
+      liveUrl: "https://ianmihuro.github.io/BuckMyRide/",
+      description: "A mobile-first, installable Progressive Web App (PWA) I'm actively building to manage vehicle garages, modifications, repairs, parts, workshops, and multi-currency spend. Engineered offline-first with IndexedDB (via Dexie) and local PBKDF2-hashed accounts behind a clean StorageAdapter abstraction—so it runs with zero backend today and can upgrade to cloud sync later without rewriting the UI.",
+      architecture: "React 19 + Tailwind v4 PWA -> Quotes, Filters & Currency Engines -> StorageAdapter Interface -> Dexie / IndexedDB + Web Crypto (PBKDF2) + Compressed Media",
+      highlights: [
+        "Offline-first installable PWA with local accounts secured by salted PBKDF2 hashing (Web Crypto API) and full cascading account & data deletion.",
+        "Multi-vehicle garage with automatic client-side photo compression for IndexedDB, plus modification/repair logs (To-Do, In-Progress, Done) with parts tags and inline notes.",
+        "Vendor quote comparison on To-Do items with automatic 'Best Price' highlighting; moving to In-Progress or Done locks in the chosen garage while preserving quote history.",
+        "Multi-currency support (KES, USD, GBP, EUR, and 8+ currencies), rich multi-criteria filtering & sorting, and full JSON export/import (Merge or Replace).",
+        "Decoupled StorageAdapter persistence layer verified with Vitest + fake-indexeddb and deployed automatically via GitHub Actions to GitHub Pages.",
+      ],
+      architectureLayers: [
+        {
+          name: "1. Mobile-First PWA Shell",
+          description: "Installable React 19 and Tailwind CSS v4 Progressive Web App built with vite-plugin-pwa and relative asset paths (`base: './'`) for zero-config static hosting anywhere.",
+          tech: "React 19, TypeScript, Tailwind CSS v4, Vite PWA",
+        },
+        {
+          name: "2. Domain Engines (Quotes, Filters & Currency)",
+          description: "Pure TypeScript modules powering vendor quote comparisons, best-price highlighting, multi-currency formatting (KES, USD, GBP, EUR, etc.), and composable filtering across garages, parts, status, and price ranges.",
+          tech: "TypeScript, Pure Domain Utilities",
+        },
+        {
+          name: "3. Cloud-Ready StorageAdapter Boundary",
+          description: "All data reads and writes flow through a strict StorageAdapter interface (`src/types/models.ts`). Today it runs locally on Dexie/IndexedDB, structured so a Supabase or Firebase adapter can be swapped in later without touching UI components.",
+          tech: "StorageAdapter Pattern, Dexie, IndexedDB",
+        },
+        {
+          name: "4. Local Auth, Media & Data Portability",
+          description: "Client-side salted PBKDF2 password hashing via the Web Crypto API, automatic vehicle image compression to keep local storage lean, and full JSON backup export/import supporting Merge or Replace modes.",
+          tech: "Web Crypto API, Image Compression, JSON Backup",
+        },
+        {
+          name: "5. Automated Testing & Static CI/CD",
+          description: "Deterministic unit and storage tests using Vitest and fake-indexeddb run automatically in GitHub Actions before building and deploying to GitHub Pages.",
+          tech: "Vitest, fake-indexeddb, GitHub Actions",
+        },
+      ],
+      challengesAndSolutions: [
+        {
+          challenge: "Building Offline-First Without Locking Out Cloud Sync",
+          solution: "Isolated every storage operation behind a typed StorageAdapter contract so IndexedDB powers instant offline usage today while a cloud sync adapter can drop in cleanly later.",
+        },
+        {
+          challenge: "Comparing Garage Quotes While Preserving History",
+          solution: "Built a quote-selection gate where To-Do items compare multiple garage prices with automatic best-price badges, and promoting a task to In-Progress/Done locks in the chosen vendor without erasing historical quotes.",
+        },
+        {
+          challenge: "Keeping Vehicle Photos Lightweight in IndexedDB",
+          solution: "Added client-side image compression before persisting vehicle cover pictures so mobile browser storage stays fast and portable across JSON backups.",
+        },
+        {
+          challenge: "Deterministic IndexedDB Testing in CI",
+          solution: "Paired Vitest with fake-indexeddb to test local auth, cascading deletes, quote workflows, and multi-criteria filtering without requiring a real browser in CI.",
+        },
+      ],
+      technologies: ["TypeScript", "React 19", "Tailwind CSS", "Dexie / IndexedDB", "Vite PWA", "Web Crypto API", "Vitest"],
+    },
+  ],
   hobbies: [
     {
       title: "Caring for Houseplants",
@@ -453,10 +522,11 @@ export const portfolioData = {
     },
   ],
   terminalCommands: {
-    help: "Available commands:\n  • skills      : View technical proficiencies & cloud stack\n  • scale       : See production traffic & scale metrics (30M reqs/day)\n  • projects    : View engineering projects & M365 systems\n  • exp         : View career timeline (Microsoft, Andela, NIMS)\n  • hobbies     : View personal passions beyond engineering\n  • contact     : Get Ian's verified email and LinkedIn\n  • stack       : Tech stack of this portfolio SPA\n  • clear       : Clear terminal screen",
+    help: "Available commands:\n  • skills      : View technical proficiencies & cloud stack\n  • scale       : See production traffic & scale metrics (30M reqs/day)\n  • projects    : View engineering projects & M365 systems\n  • personal    : View personal open-source builds (BuckMyRide)\n  • exp         : View career timeline (Microsoft, Andela, NIMS)\n  • hobbies     : View personal passions beyond engineering\n  • contact     : Get Ian's verified email and LinkedIn\n  • stack       : Tech stack of this portfolio SPA\n  • clear       : Clear terminal screen",
     skills: "TECHNICAL SKILLS:\n  Languages: JavaScript, TypeScript, C#, .NET, Node.js, Python, Java\n  Frontend:  React, Redux, Vite, Zod, Vitest, Jest, Storybook, Styled Components\n  Cloud/Ops: Azure, Azure Data Warehouse, Kubernetes, M365 Substrate, Kusto/KQL, Geneva\n  AI Eng:    Agentic skills, agent harness development, AI-assisted incident tuning",
     scale: "MICROSOFT 365 PRODUCTION SCALE:\n  • Daily fetch requests:   30,000,000+ per day (Teams General Ring)\n  • Monthly requests:       550,000,000+ per month\n  • Client surfaces:        Microsoft Teams, Outlook, Live People Cards\n  • Telemetry & Monitoring: Geneva Telemetry, Kusto / KQL, Automated AI Tuning",
     projects: "FEATURED WORK:\n  1. M365 Name Pronunciation Platform (Eng Lead, 30M reqs/day, PAPI/IAPI, GraphQL)\n  2. Live Persona Card (LPC) Platform (Shared M365 Runtime across Teams & Outlook)\n  3. Noise Triage Bench: AI Telemetry & RCA Tuning (KQL, Signal-to-RCA, Noise Reduction)\n  4. NIMS Mobile Money Platform (CTO & Co-Founder, 1st Place Startup Istanbul 2015)\n  5. Enterprise Web Platforms via Andela (Firmatek, Agilis Chemicals, Quartet Health)",
+    personal: "PERSONAL & OPEN-SOURCE BUILDS:\n  • BuckMyRide [Active Build] — Offline-first car modification & repair tracker PWA\n    Stack:  React 19, TypeScript, Tailwind CSS v4, Dexie/IndexedDB, Vite PWA, Vitest\n    GitHub: github.com/IanMihuro/BuckMyRide\n    Live:   ianmihuro.github.io/BuckMyRide/",
     exp: "CAREER HISTORY:\n  [2021 - Pres] Senior Software Engineer (Eng Lead & IC) @ Microsoft\n  [2019 - 2021] Software Engineer @ Andela\n  [2018 - 2019] Full Stack Developer @ mSurvey (Ajua)\n  [2017 - 2018] Software Consultant @ eShare\n  [2015 - 2017] CTO & Co-Founder @ NIMS (1st Place Startup Istanbul 2015)\n  [2014 - 2017] Senior Software Engineer @ Intellisoftplus",
     hobbies: "WHAT I DO OUTSIDE OF WORK:\n  🌿 Houseplants: Propagating cuttings, keeping green plants healthy, and bonsai patience\n  🏋️ Fitness: Weekly barbell lifting routine & long, quiet nature walks to clear the head\n  🎮 Gaming: Story-rich RPGs, strategy games, and co-op adventures with friends\n  🚗 Road Trips: Long scenic drives, great playlists, and discovering small towns off the highway",
     contact: "CONNECT WITH IAN:\n  Email:    i.mihuro@gmail.com\n  LinkedIn: linkedin.com/in/ian-mihuro-873344104/\n  GitHub:   github.com/IanMihuro\n  Location: Nairobi, Kenya (Remote)",

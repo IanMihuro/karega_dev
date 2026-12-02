@@ -7,8 +7,10 @@ import {
   Lock, 
   Layers, 
   AlertTriangle, 
-  Maximize2 
+  Maximize2,
+  GitBranch
 } from 'lucide-react';
+import { GithubIcon } from './Icons';
 
 export default function ProjectModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
@@ -173,36 +175,69 @@ export default function ProjectModal({ project, onClose }) {
 
         {/* Actions Bar */}
         <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', alignItems: 'center', borderTop: '1px solid var(--border-color)', paddingTop: '1.25rem' }}>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary"
+            >
+              <GithubIcon size={16} /> View Source on GitHub <ExternalLink size={15} />
+            </a>
+          )}
+
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-primary"
+              className={project.githubUrl ? 'btn btn-outline' : 'btn btn-primary'}
             >
-              {project.liveUrl.includes('youtube') || project.liveUrl.includes('youtu.be') 
-                ? 'Watch Feature Demo' 
-                : 'Live Reference'} <ExternalLink size={16} />
+              {project.liveUrl.includes('youtube') || project.liveUrl.includes('youtu.be')
+                ? 'Watch Feature Demo'
+                : project.proprietary === false
+                  ? 'Launch Live App'
+                  : 'Live Reference'} <ExternalLink size={16} />
             </a>
           )}
 
-          <span
-            className="mono"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              fontSize: '0.8rem',
-              color: 'var(--text-muted)',
-              padding: '0.55rem 0.85rem',
-              background: 'rgba(255, 255, 255, 0.03)',
-              borderRadius: '0.5rem',
-              border: '1px solid var(--border-color)',
-            }}
-          >
-            <Lock size={14} style={{ color: 'var(--accent-cyan)' }} />
-            Proprietary Enterprise Architecture
-          </span>
+          {project.proprietary !== false ? (
+            <span
+              className="mono"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                fontSize: '0.8rem',
+                color: 'var(--text-muted)',
+                padding: '0.55rem 0.85rem',
+                background: 'rgba(255, 255, 255, 0.03)',
+                borderRadius: '0.5rem',
+                border: '1px solid var(--border-color)',
+              }}
+            >
+              <Lock size={14} style={{ color: 'var(--accent-cyan)' }} />
+              Proprietary Enterprise Architecture
+            </span>
+          ) : (
+            <span
+              className="mono"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                fontSize: '0.8rem',
+                color: 'var(--accent-emerald)',
+                padding: '0.55rem 0.85rem',
+                background: 'rgba(52, 211, 153, 0.08)',
+                borderRadius: '0.5rem',
+                border: '1px solid rgba(52, 211, 153, 0.25)',
+              }}
+            >
+              <GitBranch size={14} />
+              {project.status ? `Open Source · ${project.status}` : 'Open Source Project'}
+            </span>
+          )}
         </div>
       </div>
     </div>
